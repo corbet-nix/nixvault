@@ -116,6 +116,48 @@
         nixfsCatalogue = nixfs.lib.catalogue;
         inherit (nixhost.lib) probeFact collectProbes;
       };
+
+      # Tests that start a machine: on demand only, so neither `nix flake check` nor a CI job builds them.
+      machineTests = [
+        "lifecycle-vm-test"
+      ];
+
+      allChecks = forAllSystems (
+        system:
+        let
+          pkgs = pkgsFor system;
+          clusterArgs = {
+            inherit pkgs lib nixidy;
+            appsModule = nixk3s.nixidyModules.apps;
+            clusterModule = self.nixidyModules.nixvault;
+            values = ./examples/all/values.nix;
+          };
+        in
+        import ./checks {
+          inherit
+            pkgs
+            lib
+            nixpkgs
+            system
+            ;
+          nixvaultModule = self.nixosModules.nixvault;
+          systemManagerLib = system-manager.lib;
+        }
+        # x86_64-linux only, and narrow ON PURPOSE. Both cluster checks build a real nixidy
+        # environment, so a declared platform that cannot be built here is a platform `nix flake
+        # check` skips while exiting 0 -- a check that passed having tested nothing. Narrow the
+        # claim rather than weaken the check; the vault half above genuinely runs on both.
+        // lib.optionalAttrs (system == "x86_64-linux") {
+          # The cluster module's own resolution and every guard it makes, in BOTH directions: an
+          # empty surface renders nothing, a declared one resolves, and each refusal gets a
+          # declaration that must be refused.
+          cluster-eval = import ./checks/cluster-eval.nix clusterArgs;
+
+          # The manifests that actually come out, read back off the rendered bytes rather than off
+          # the options that produced them.
+          cluster-render = import ./checks/cluster-render.nix clusterArgs;
+        }
+      );
     in
     {
       nixosModules.nixvault = nixvaultModule;
@@ -168,42 +210,12 @@
       # them should not have to learn a different noun per repository.
       lib.applications = (import ./lib/archives.nix { }).archives;
 
-      checks = forAllSystems (
-        system:
-        let
-          pkgs = pkgsFor system;
-          clusterArgs = {
-            inherit pkgs lib nixidy;
-            appsModule = nixk3s.nixidyModules.apps;
-            clusterModule = self.nixidyModules.nixvault;
-            values = ./examples/all/values.nix;
-          };
-        in
-        import ./checks {
-          inherit
-            pkgs
-            lib
-            nixpkgs
-            system
-            ;
-          nixvaultModule = self.nixosModules.nixvault;
-          systemManagerLib = system-manager.lib;
-        }
-        # x86_64-linux only, and narrow ON PURPOSE. Both cluster checks build a real nixidy
-        # environment, so a declared platform that cannot be built here is a platform `nix flake
-        # check` skips while exiting 0 -- a check that passed having tested nothing. Narrow the
-        # claim rather than weaken the check; the vault half above genuinely runs on both.
-        // lib.optionalAttrs (system == "x86_64-linux") {
-          # The cluster module's own resolution and every guard it makes, in BOTH directions: an
-          # empty surface renders nothing, a declared one resolves, and each refusal gets a
-          # declaration that must be refused.
-          cluster-eval = import ./checks/cluster-eval.nix clusterArgs;
+      checks = nixpkgs.lib.mapAttrs (_: c: removeAttrs c machineTests) allChecks;
 
-          # The manifests that actually come out, read back off the rendered bytes rather than off
-          # the options that produced them.
-          cluster-render = import ./checks/cluster-render.nix clusterArgs;
-        }
-      );
+      # The tests that start a machine, whole. By hand: nix build .#lib.checkSets.on-demand.x86_64-linux.<name>
+      lib.checkSets.on-demand = nixpkgs.lib.mapAttrs (
+        _: c: nixpkgs.lib.getAttrs (builtins.filter (n: c ? ${n}) machineTests) c
+      ) allChecks;
 
       formatter = forAllSystems (system: (pkgsFor system).nixfmt-rfc-style);
     };

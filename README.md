@@ -237,7 +237,7 @@ The rendered objects are checked by `cluster-eval` and `cluster-render`; see
 
 ```nix
 {
-  inputs.nixvault.url = "git+https://git.corbet.ch/corbet-nix/nixvault-corbet-ch.git?allRefs=1";
+  inputs.nixvault.url = "git+https://git.corbet.ch/corbet-nix/nixvault.git?allRefs=1";
 
   outputs = { self, nixpkgs, nixvault, ... }: {
     nixosConfigurations.host-a = nixpkgs.lib.nixosSystem {

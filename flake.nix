@@ -17,11 +17,11 @@
     # consumed as a lib value (`nixfs.lib.catalogue`), the same lower-layer-provides-a-lib category
     # as nixtest's own fixtures -- never nixfs's own nixosModules, which this module has no reason
     # to install.
-    nixfs.url = "git+https://git.corbet.ch/corbet-nix/nixfs-corbet-ch.git";
+    nixfs.url = "git+https://git.corbet.ch/corbet-nix/nixfs.git";
     nixfs.inputs.nixpkgs.follows = "nixpkgs";
 
     # nixhost IS an input, for exactly one thing: `lib.probeFact`/`lib.collectProbes`
-    # (github:corbet-nix/nixhost-corbet-ch, `lib/facts.nix`) -- the shared, plain-function fix
+    # (github:corbet-nix/nixhost, `lib/facts.nix`) -- the shared, plain-function fix
     # for the cross-namespace defensive-read defect class this module's own
     # `nixstorageLayoutImagesProbe`/`nixstorageDisksProbe` lean on (see nixhost's own
     # `lib/facts.nix` header). `probeFact`/`collectProbes` are closed over as plain function
@@ -39,7 +39,7 @@
     # flake and nixhost directly needs the equivalent `inputs.nixvault.inputs.nixhost.follows =
     # "nixhost"` to avoid locking two separate nixhost revisions side by side.
     nixhost = {
-      url = "git+https://git.corbet.ch/corbet-nix/nixhost-corbet-ch.git";
+      url = "git+https://git.corbet.ch/corbet-nix/nixhost.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -64,7 +64,7 @@
     # cluster module through the REAL grammar and assert what comes out, rather than asserting that a
     # module which merely mentions `nixk3s.apps` evaluates.
     nixk3s = {
-      url = "git+https://git.corbet.ch/corbet-nix/nixk3s-corbet-ch.git";
+      url = "git+https://git.corbet.ch/corbet-nix/nixk3s.git";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.nixidy.follows = "nixidy";
     };

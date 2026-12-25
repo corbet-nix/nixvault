@@ -232,11 +232,11 @@
         "narHash": "sha256-3zhPu4P4vP/9yFj9duVh+BpZtX/xcyf935R1ZDltFA4=",
         "rev": "160485fccf69f5a4ba96896cb90bb3af6e1f2bca",
         "type": "git",
-        "url": "https://git.corbet.ch/corbet-nix/nixfs-corbet-ch.git"
+        "url": "https://git.corbet.ch/corbet-nix/nixfs.git"
       },
       "original": {
         "type": "git",
-        "url": "https://git.corbet.ch/corbet-nix/nixfs-corbet-ch.git"
+        "url": "https://git.corbet.ch/corbet-nix/nixfs.git"
       }
     },
     "nixhost": {
@@ -251,11 +251,11 @@
         "narHash": "sha256-BfnFj865JuX2UqCWvhy7FPg/qKPziHzbYPTDV5KlUS8=",
         "rev": "baaa24dfe51d8530b40515964107b6f0bfd4694e",
         "type": "git",
-        "url": "https://git.corbet.ch/corbet-nix/nixhost-corbet-ch.git"
+        "url": "https://git.corbet.ch/corbet-nix/nixhost.git"
       },
       "original": {
         "type": "git",
-        "url": "https://git.corbet.ch/corbet-nix/nixhost-corbet-ch.git"
+        "url": "https://git.corbet.ch/corbet-nix/nixhost.git"
       }
     },
     "nixidy": {
@@ -294,11 +294,11 @@
         "narHash": "sha256-r7u8l+WuZ+GAeeBkiUPnnSonCnKsMtnKPFtgBDvl3WU=",
         "rev": "fa528f1a79940289e0b0deb0a71010098383584e",
         "type": "git",
-        "url": "https://git.corbet.ch/corbet-nix/nixk3s-corbet-ch.git"
+        "url": "https://git.corbet.ch/corbet-nix/nixk3s.git"
       },
       "original": {
         "type": "git",
-        "url": "https://git.corbet.ch/corbet-nix/nixk3s-corbet-ch.git"
+        "url": "https://git.corbet.ch/corbet-nix/nixk3s.git"
       }
     },
     "nixpkgs": {

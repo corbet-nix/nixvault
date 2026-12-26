@@ -87,7 +87,7 @@
         "aarch64-linux"
       ];
       forAllSystems = lib.genAttrs supportedSystems;
-      pkgsFor = system: import nixpkgs { inherit system; };
+      pkgsFor = system: nixpkgs.legacyPackages.${system};
 
       # The f2fs compression recipe, applied to modules/nixvault.nix as a plain, partially-applied
       # function argument -- a constant this flake closes over, never a per-host `config.nixfs.*`
